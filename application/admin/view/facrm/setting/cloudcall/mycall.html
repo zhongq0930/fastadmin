@@ -1,0 +1,54 @@
+
+{php}
+$values=isset($row['values'])?$row['values']:[];
+{/php}
+<form id="edit-form" class="form-horizontal" role="form" data-toggle="validator" method="POST" action="">
+
+    <div class="row">
+
+
+        <div class=" form-group">
+            <label for="c-url" class="control-label col-xs-12 col-sm-2">{:__('对接网址')}:</label>
+            <div class="col-xs-12 col-sm-8">
+                <input id="c-url" data-rule="required" type="text" class="form-control" name="row[values][url]" value="{:isset($values.url)?htmlentities($values.url):''}"  />
+            </div>
+        </div>
+        <div class=" form-group">
+            <label for="c-secret" class="control-label col-xs-12 col-sm-2">{:__('secret')}:</label>
+            <div class="col-xs-12 col-sm-8">
+                <input id="c-secret" data-rule="required" type="text" class="form-control" name="row[values][secret]" value="{:isset($values.secret)?htmlentities($values.secret):''}"  />
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-xs-12 col-sm-2">{:__('开放坐席')}:</label>
+            <div class="col-xs-12 col-sm-8">
+                {:build_select('row[values][open_exten]', [1=>'开放','0'=>'禁用'], isset($row['values']['open_exten'])?$row['values']['open_exten']:'0', ['class'=>'form-control selectpicker', 'data-rule'=>'required'])}
+                <span class="text-gray">开放坐席可在PC登录的时候输入坐席工号，适用固话时候换位置时使用</span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="control-label col-xs-12 col-sm-2">{:__('状态')}:</label>
+            <div class="col-xs-12 col-sm-8">
+                {:build_select('row[status]', [1=>'正常','0'=>'禁用'], isset($row['status'])?$row['status']:1, ['class'=>'form-control selectpicker', 'data-rule'=>'required'])}
+                <span class="text-gray"></span>
+            </div>
+        </div>
+
+
+
+
+
+        <div class="form-group layer-footer">
+            <label class="control-label col-xs-12 col-sm-2"></label>
+            <div class="col-xs-12 col-sm-8">
+                <button type="submit" class="btn btn-success btn-embossed disabled">{:__('submit')}</button>
+                <button type="reset" class="btn btn-default btn-embossed">{:__('Reset')}</button>
+            </div>
+        </div>
+</form>
+
+
+
+

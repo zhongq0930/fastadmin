@@ -1,0 +1,170 @@
+<style>
+    .form-group .col-sm-2{
+        min-width: 120px;
+    }
+
+
+</style>
+<form id="edit-form" class="form-horizontal" role="form" data-toggle="validator" method="POST" action="">
+    <div class="row">
+    <div class="col-md-4 col-xs-12 form-group">
+        <label for="c-customer_id" class="control-label col-xs-12 col-sm-2">{:__('客户')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-customer_id" data-rule="required" data-source="facrm/customer/index/selectpage"
+                   class="form-control selectpage" name="row[customer_id]" type="text" value="{:htmlentities(input('customer_id'))}" data-order-by="id desc" >
+        </div>
+    </div>
+
+
+   <div class="col-md-4 col-xs-12 form-group">
+       <label for="c-name" class="control-label col-xs-12 col-sm-2">{:__('商机名称')}:</label>
+       <div class="col-xs-12 col-sm-8">
+       		<input id="c-name" data-rule="required" type="text" class="form-control" name="row[name]" value=""  />
+       </div>
+   </div>
+    <div class="col-md-4 col-xs-12 form-group">
+        <label for="c-money" class="control-label col-xs-12 col-sm-2">{:__('预算金额')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-money" type="number"  class="form-control" name="row[money]" value=""  />
+        </div>
+    </div>
+    <div class="col-md-4 col-xs-12 form-group">
+        <label for="c-deal_time" class="control-label col-xs-12 col-sm-2">{:__('预计成交时间')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-deal_time"  value=""  class="form-control datetimepicker" data-date-format="YYYY-MM-DD HH:mm:ss" data-use-current="true" name="row[deal_time]" type="text" >
+        </div>
+    </div>
+    <div class="col-md-4 col-xs-12 form-group">
+        <label for="c-next_time" class="control-label col-xs-12 col-sm-2">{:__('下次跟进时间')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-next_time"  value=""  class="form-control datetimepicker" data-date-format="YYYY-MM-DD HH:mm:ss" data-use-current="true" name="row[next_time]" type="text" >
+        </div>
+    </div>
+
+
+     <div id="extend"></div>
+
+    <div class="col-md-4 col-xs-12 form-group">
+        <label for="c-remark" class="control-label col-xs-12 col-sm-2">{:__('备注')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <textarea id="c-remark" class="form-control" name="row[remark]"></textarea>
+        </div>
+    </div>
+    </div>
+    <div class="row">
+        <div class="table-responsive" style="margin: 20px">
+            <table id="table" class="table table-striped table-bordered table-hover table-nowrap">
+                <thead>
+                <th style="width: 120px">{:__('操作')}</th>
+                <th style="width: 50px">{:__('序号')}</th>
+                <th>{:__('编码')}</th>
+                <th style="width: 100px">{:__('商品')}</th>
+                <th style="width: 80px">{:__('数量')}</th>
+                <th style="width: 80px">{:__('售价')}</th>
+                <th>{:__('备注')}</th>
+                <th>{:__('规格')}</th>
+                <th>{:__('属性')}</th>
+                <th >{:__('单位')}</th>
+                <th>{:__('小计')}</th>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>
+                        <button type="button" class="btn btn-primary" onclick="addRow()">{:__('添加')}</button>
+                        <button type="button" class="btn btn-default" onclick="delRow(this)">{:__('删除')}</button>
+                    </td>
+                    <td></td>
+                    <td></td>
+                    <td>
+                        <input date-rule="required;" style="width: 100px"  type="text" name="" data-index="0" class="find" class="" data-toggle="modal" data-target="#modelProduct" >
+                        <input   type="hidden" name="product[0][product_id]"  >
+                    </td>
+                    <td>
+                        <input  type="number" style="width: 80px" name="product[0][nums]" data-rule="required;integer;range(0~);"  class="nums" onblur="totalNums(this)">
+                    </td>
+                    <td><input  type="number" style="width: 80px" data-rule="required;range(0~);" onblur="calMoney(this)" class="unit-price" name="product[0][price]" >
+                        <input   type="hidden" name="product[0][subtotal]"  >
+                    </td>
+                    <td> <textarea rows="1" class="remarks" name="product[0][remarks]" cols="20"></textarea></td>
+                    <td class="gg"></td>
+                    <td></td>
+                    <td class="unit"></td>
+
+                    <td class="subtotal">
+                    </td>
+
+
+                </tr>
+                <tr>
+                    <td>{:__('合计')}</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td class="totalnums" >0 </td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td id="allMoney"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div>
+
+            <div class="row">
+                <div class="col-md-4 col-xs-12">
+                </div>
+                <div class="col-md-4 col-xs-12">
+                    <label class="control-label col-xs-12 col-sm-6">{:__('优惠率%')}:</label>
+                    <div class="col-xs-12 col-sm-6">
+                        <input id="c-rate" class="form-control"  data-rule="required;float;range(0~100);"  name="row[discount_rate]" type="number" value="0" onblur="calTotalMoneys()">
+
+                    </div>
+                </div>
+                <div class="col-md-4 col-xs-12">
+
+                    <label class="control-label col-xs-12 col-sm-6"> {:__('总额￥')}:</label>
+                    <div class="col-xs-12 col-sm-6">
+                        <input id="totalMoneys" class="form-control"  name="row[total_price]"   type="number">
+                        <input id="money" style="display: none;"   readonly="readonly"  type="number" >
+                        <input id="allNums" style="display: none;" name="row[totalNums]"  readonly="readonly"  type="number" >
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-group layer-footer">
+        <label class="control-label col-xs-12 col-sm-2"></label>
+        <div class="col-xs-12 col-sm-8">
+            <button type="submit" class="btn btn-success btn-embossed disabled">{:__('确定')}</button>
+            <button type="reset" class="btn btn-default btn-embossed">{:__('重置')}</button>
+        </div>
+    </div>
+</form>
+
+
+<!-- Modal -->
+<div class="modal fade" id="modelProduct" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content" style="padding: 15px;">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="myModalLabel">{:__('选择产品')}</h4>
+            </div>
+            <div class="modal-body">
+                <div id="lays-row" class="row" >
+                    <table id="table2" class="table table-striped table-bordered table-hover " data-show-export="false" data-show-toggle="false" data-show-columns="false">
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+

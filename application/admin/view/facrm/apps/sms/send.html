@@ -1,0 +1,46 @@
+<form id="edit-form" class="form-horizontal" role="form" data-toggle="validator" method="POST" action="">
+    <input type="hidden" value="{:url('facrm/apps.sms/send')}" id="location_url">
+    <input id="c-record_type"  type="hidden" class="form-control" name="row[record_type]"
+           value="{$row?$row.values.record_type:'0'}"/>
+    <div class=" form-group">
+        <label for="c-sms_id" class="control-label col-xs-12 col-sm-2">{:__('选择短信模板')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-sms_id" data-source="facrm/apps/sms/selectpage"
+                   data-field="describe" class="form-control selectpage" name="row[sms_id]" type="text" value="{$row?htmlentities($row.id):''}"
+                   placeholder="选择" data-format-item="{describe} - {id}">
+            <span class="help-block">*请选择短信模板</span>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('目标手机')}:</label>
+        <div class="col-xs-12 col-sm-8">
+
+            <input id="c-mobile" data-rule="required" type="text" class="form-control" name="row[mobile]"
+                   value="{$types_data.mobile?htmlentities($types_data.mobile):''}"/>
+            <span class="text-gray">*</span>
+        </div>
+    </div>
+
+    <div class=" form-group">
+        <label for="c-content" class="control-label col-xs-12 col-sm-2">{:__('短信预览')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <textarea id="c-content" class="form-control " name="row[content]" readonly>{$row?htmlentities($row.tpl_content):''}</textarea>
+            <span class="text-gray">*支持自定义变量，如客户名称：{literal}{:name}{/literal}</span>
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2"></label>
+        <div class="col-xs-12 col-sm-8">
+            <button type="submit" class="btn btn-success btn-embossed">{:__('submit')}</button>
+            <button type="reset" class="btn btn-default btn-embossed">{:__('Reset')}</button>
+        </div>
+    </div>
+</form>
+
+
+
+
+
+
+

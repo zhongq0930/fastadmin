@@ -1,0 +1,79 @@
+
+
+
+
+<div class="panel panel-default panel-intro">
+    <div class="panel-heading">
+
+        {:build_heading(null,FALSE)}
+        <div class="panel-lead"><em> {:__('系统字段自定义校验')}</em></div>
+    </div>
+    <div class="panel-body">
+        <div id="myTabContent" class="tab-content">
+            <div class="tab-pane fade active in" id="one">
+                <div class="widget-body no-padding">
+                    <table class="table table-striped">
+                        <thead>
+                        <tr>
+                            <th>名称</th>
+
+                            
+                            <th>
+                                操作
+                            </th>
+                         
+
+
+
+                        </tr>
+                        </thead>
+                        <tbody>
+
+
+                        <tr>
+                            <td>客户</td>
+                            <td>
+
+                                <a href="{:url('facrm/setting.validate/edit',['key'=>'customer'])}"
+                                   class="btn btn-xs   btn-editone btn-dialog" data-title="客户系统默认字段自定义校验" >
+                                    <i class="fa fa-cogs fa-fw"></i>
+                                    自定义
+                                </a>
+
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>线索</td>
+                            <td>
+
+                                <a href="{:url('facrm/setting.validate/edit',['key'=>'clues'])}"
+                                   class="btn btn-xs   btn-editone btn-dialog" data-title="线索系统默认字段自定义校验" >
+                                    <i class="fa fa-cogs fa-fw"></i>
+                                    自定义
+                                </a>
+
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>联系人</td>
+                            <td>
+
+                                <a href="{:url('facrm/setting.validate/edit',['key'=>'contacts'])}"
+                                   class="btn btn-xs   btn-editone btn-dialog" data-title="联系人系统默认字段自定义校验" >
+                                    <i class="fa fa-cogs fa-fw"></i>
+                                    自定义
+                                </a>
+
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
